@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Vanilla Unicorn Kasse</title>
+
+<style>
+body {
+    background: #111;
+    color: #ff00cc;
+    font-family: Arial;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.item {
+    border: 2px solid #ff00cc;
+    padding: 15px;
+    margin: 10px;
+    width: 200px;
+    cursor: pointer;
+}
+
+button {
+    background: #ff00cc;
+    border: none;
+    padding: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.total {
+    margin-top: 20px;
+    font-size: 24px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Vanilla Unicorn Kasse</h1>
+<h2 id="date"></h2>
+
+<div class="container" id="items"></div>
+
+<div class="total">
+💰 Gesamt: <span id="total">0</span>$
+</div>
+
+<button onclick="resetAll()">🔄 Reset</button>
+
+<script>
+const products = [
+    {name: "Bleed Burger", price: 1500, count: 0},
+    {name: "Titty Sandwich", price: 1500, count: 0},
+    {name: "Booty Cheesecake", price: 1500, count: 0},
+    {name: "Candy Dildo", price: 2000, count: 0},
+    {name: "Dicke Nüsse", price: 1500, count: 0},
+
+    {name: "Cumshot", price: 4000, count: 0},
+    {name: "Champagner", price: 5000, count: 0},
+    {name: "Daddy's Big Juice", price: 4500, count: 0},
+    {name: "Mommy's Juice", price: 4500, count: 0},
+    {name: "Cola", price: 2500, count: 0},
+
+    {name: "Party Pack", price: 10000, count: 0}
+];
+
+const container = document.getElementById("items");
+const totalDisplay = document.getElementById("total");
+
+// Datum anzeigen
+function updateDate() {
+    const now = new Date();
+    document.getElementById("date").innerText =
+        "📅 " + now.toLocaleDateString() + " - " + now.toLocaleTimeString();
+}
+setInterval(updateDate, 1000);
+
+// Produkte anzeigen
+function render() {
+    container.innerHTML = "";
+    let total = 0;
+
+    products.forEach((p, index) => {
+        total += p.price * p.count;
+
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+            <b>${p.name}</b><br>
+            Preis: ${p.price}$<br>
+            Anzahl: ${p.count}
+        `;
+
+        div.onclick = () => {
+            p.count++;
+            render();
+        };
+
+        container.appendChild(div);
+    });
+
+    totalDisplay.innerText = total;
+}
+
+// Reset
+function resetAll() {
+    products.forEach(p => p.count = 0);
+    render();
+}
+
+render();
+</script>
+
+</body>
+</html>
